@@ -1,0 +1,18 @@
+**Floating Clock v3: latest update**
+
+**New**
+- **Live stats on the small card:** CPU, RAM, GPU and VRAM rings, with temperature, free RAM and battery when available
+- **Three new animations:** Wave, Equalizer and Orbit, alongside Heartbeat and Running cat
+- **Reminders:** `fc remind 20 "Drink water"`
+- **Quiet mode:** `fc quiet 60` silences alerts for an hour
+- **Hide or show:** `fc hide`
+- **Corner jump:** `fc move bottom-right`
+- **Menu options:** animation, corner and quiet mode on right-click
+
+**Improved**
+- Smoother expand and collapse, designed to stop the flicker
+- A short delay before collapsing when your mouse leaves the card
+
+**To update:** replace `floating_clock_v3.py`, then run `fcr`.
+
+**Note:** tested on a virtual screen with a fake GPU, not yet on Ubuntu 26.04.

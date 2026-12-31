@@ -1,0 +1,28 @@
+How to update on your laptop
+Save the new file in ~/Downloads/Applications/floating-clock/. Replace the old floating_clock_v5.py if you have one, and make sure the name has no (1) added.
+Install and start it:
+
+bash:
+cd ~/Downloads/Applications/floating-clock
+/usr/bin/python3 floating_clock_v5.py install
+
+This starts v5 at login and also starts it now. If v4 is still running, fc quit first.
+
+Point your shortcuts to v5. This only changes the name in ~/.zshrc:
+
+bash:
+sed -i 's/floating_clock_v4/floating_clock_v5/g' ~/.zshrc && source ~/.zshrc
+
+
+Also change v4 to v5 in your keyboard shortcut: Settings → Keyboard → Custom Shortcuts.
+
+Check it:
+bash
+fc doctor     # checks everything
+fc status     # one-line health summary
+fc mini       # small pill with the fish
+fc expand     # full card
+If v5 is already installed: you can use fc update ~/Downloads/Applications/floating-clock/floating_clock_v5.py instead of step 2. It keeps a backup, and fc rollback restores it.
+Your settings carry over: your saved settings and data (to-dos, countdowns, task) are kept. Opacity and alert thresholds reset to the new defaults.
+Old settings that no longer apply: the old cat, equalizer and orbit animations are gone, so those saved choices fall back to the fish.
+If something looks wrong: send me the output of fc doctor and tail -20 ~/.local/state/floating-clock/clock.log. floating_clock_v4.py stays in the folder, so you can go back to it.

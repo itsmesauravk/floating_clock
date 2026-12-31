@@ -1,0 +1,11 @@
+❯ pkill -f floating_clock
+setsid -f /usr/bin/python3 ~/Downloads/Applications/floating-clock/floating_clock_v2.py > ~/floating_clock.log 2>&1
+
+~
+❯ cat ~/floating_clock.log
+ps -o pid,stat,%cpu,etime,cmd -C python3
+    PID STAT %CPU     ELAPSED CMD
+  75291 Ssl   7.5       00:06 /usr/bin/python3 /home/ehorizon/Downloads/Applications/floating-clock/floating_clock_v2.py
+
+~
+❯

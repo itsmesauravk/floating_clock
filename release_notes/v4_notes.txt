@@ -1,0 +1,20 @@
+After this, update the keyboard shortcut from v3 to v4. Later versions can be installed with fc update newfile.py. If anything breaks, fc rollback restores the previous version.
+
+What's new
+
+RAM early warning: I simulated a leak, and the card showed "RAM full in about 20 s" in red. It also showed the biggest process and its growth rate, for example python 5.3G +105 MB/s.
+Pressure warning: high RAM together with high swap now counts as a risk.
+Memory snapshot: when a warning starts, the top 5 processes are written to ~/.local/state/floating-clock/clock.log.
+fc top: lists the 8 processes using the most RAM.
+fc run --max-ram 6G python train.py: stops the job if it passes the limit, before it can take down the laptop.
+Crash report: after an unexpected restart, the card shows "Unexpected restart · run: fc crash". The report is saved so you can send it to me.
+RAM line: the full card now shows RAM next to CPU, with faint guide lines.
+No desktop pop-ups for RAM, heat, battery, disk or internet. Red warnings stay on the card. Job, timer and reminder pop-ups remain.
+Fixes:
+todo done 0 no longer removes the last item.
+Wrong numbers and times now give clear messages.
+Long or multi-line process names no longer overlap.
+The clock now watches the command folder instead of checking every 150 ms.
+Animation pauses when hidden or the screen is locked.
+Optional: "Expand on a RAM spike" is in fc settings, off by default.
+

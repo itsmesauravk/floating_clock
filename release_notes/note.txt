@@ -1,0 +1,108 @@
+Floating Clock: release notes all versions
+
+
+====================================================================
+v1: the original
+
+Transparent, always-on-top, draggable clock with date
+CPU, RAM and swap line
+Red blink when usage passes 85%
+Settings window and start at login
+
+===============================================================================
+
+v2: developer HUD
+
+==============================================================================
+fc run <command> tracks a job: ▶ running, ✓ done, ✗ failed
+NVIDIA GPU usage, VRAM and temperature
+Names the heaviest process when RAM is high
+Focus timer: fc focus, fc stop
+Commands: fc toggle, fc clear, fc settings
+Real click-through
+Only one copy can run
+Desktop pop-up when a job or timer finishes
+
+
+============================================================================
+v3: TARS
+===========================================================================
+
+
+Redesigned as a modern card named TARS: small by default, full on hover or fc expand
+Live rings on the small card: CPU, RAM, GPU, VRAM, plus temperatures, free RAM and battery
+Full card: CPU line, meters, disk, network, battery and screen time
+Health log (fc history) to check after a crash
+Current task note, to-do list with tick-off, countdowns and reminders
+Animations: black hole, solar system, heartbeat, running cat, wave, equalizer and orbit
+Smooth expand with no flicker
+fc hide, fc move <corner>, fc quiet
+Runs without freezing on a single error, and the log records problems
+Light on resources: about 100 MB RAM and about 1% of one CPU core
+
+======================================================================================
+v4: RAM early warning
+======================================================================================
+
+Warns "RAM full in about 20 s" before memory runs out
+Treats high RAM plus high swap as a risk
+Shows the heaviest process and how fast RAM is growing
+Saves a top-5 memory snapshot when a warning starts
+fc top: the 8 biggest RAM users
+fc run --max-ram 6G <command>: stops a job that uses too much RAM
+Detects an unexpected restart and saves a report (fc crash)
+RAM line next to the CPU line in the full card
+No desktop pop-ups for RAM, heat, battery, disk or internet; warnings stay on the ca
+fc update FILE and fc rollback
+Fixes: todo done 0 no longer removes the last item, clearer error messages, long process names no longer overlap
+Fewer wakeups: no 150 ms polling, and animation pauses when hidden or locked
+12 automated tests
+
+
+
+
+=======================================================================================================================================================
+
+v5: Floating Clock v5 release notes (TARS)
+================================================================================================================
+New
+
+Fish line: a thin moving line with a fish at the bottom of every card, including the mini pill. Green and slow means the system is fine. Red and fast means heavy use. Heartbeat and Wave styles are also available.
+Blinking status dot: a dot beside the name that breathes when green, breathes faster when amber, and blinks when red. It replaces the red border.
+Mini pill: a – button on the card (or fc mini) shrinks it to just the time and the fish. Changes between sizes ease smoothly.
+Automatic restart: a watchdog restarts the clock if it crashes or freezes, so you no longer need fcr.
+Small version tag: "v5" appears beside the name. It can be turned off in fc settings.
+Commands: fc status prints a one-line health summary. fc doctor checks everything and prints a report.
+
+Redesigned
+
+Glass look: a frosted translucent card with no border line. It is a frosted look, not a true blur of what's behind it.
+Smaller: compact is about 184×125 (was 232×210), full is about 224×345 (was 270×520), and mini is about 100×49.
+Compact card: CPU, RAM, SWAP and GPU as numbers with thin bars, plus free RAM, temperature, battery and VRAM on one line.
+Full view: the black hole or solar system, a CPU and RAM history line, meters, and the top 3 memory users.
+
+Alerts
+
+Fewer, important ones only: a warning must last a few seconds to appear and stay calm for a few seconds to go. Memory warnings appear only on real danger.
+New defaults: CPU 95°C, GPU 88°C, disk 96% and battery 12%.
+Removed: the internet-down alert and the card expanding by itself.
+
+Stability
+
+Off the main thread: slow work runs outside the main loop, so it can't freeze the window.
+Lighter under memory strain: animations slow down or pause when memory is short.
+Fewer wakeups: animation pauses when hidden or locked. Commands are picked up by file watching, not 150 ms polling.
+Better process names: Brave and Chrome show proper names.
+
+Removed
+
+The cat, equalizer and orbit animations.
+
+Upgrading
+
+Settings carry over: your saved settings and data (to-dos, countdowns, task) are kept. Opacity and alert thresholds reset to the new defaults.
+
+Checked and not checked
+
+Checked: 31 automated tests pass, plus a run on a virtual screen. It used about 107 MB of RAM, and about 1.6% of one CPU core in compact with the fish.
+Not checked: Ubuntu 26.04, a real GPU, battery and temperature readings, and the warning thresholds on your laptop.

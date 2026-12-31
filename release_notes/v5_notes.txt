@@ -1,0 +1,43 @@
+Floating Clock v5 release notes (TARS)
+
+New
+
+Fish line: a thin moving line with a fish at the bottom of every card, including the mini pill. Green and slow means the system is fine. Red and fast means heavy use. Heartbeat and Wave styles are also available.
+Blinking status dot: a dot beside the name that breathes when green, breathes faster when amber, and blinks when red. It replaces the red border.
+Mini pill: a – button on the card (or fc mini) shrinks it to just the time and the fish. Changes between sizes ease smoothly.
+Automatic restart: a watchdog restarts the clock if it crashes or freezes, so you no longer need fcr.
+Small version tag: "v5" appears beside the name. It can be turned off in fc settings.
+Commands: fc status prints a one-line health summary. fc doctor checks everything and prints a report.
+
+Redesigned
+
+Glass look: a frosted translucent card with no border line. It is a frosted look, not a true blur of what's behind it.
+Smaller: compact is about 184×125 (was 232×210), full is about 224×345 (was 270×520), and mini is about 100×49.
+Compact card: CPU, RAM, SWAP and GPU as numbers with thin bars, plus free RAM, temperature, battery and VRAM on one line.
+Full view: the black hole or solar system, a CPU and RAM history line, meters, and the top 3 memory users.
+
+Alerts
+
+Fewer, important ones only: a warning must last a few seconds to appear and stay calm for a few seconds to go. Memory warnings appear only on real danger.
+New defaults: CPU 95°C, GPU 88°C, disk 96% and battery 12%.
+Removed: the internet-down alert and the card expanding by itself.
+
+Stability
+
+Off the main thread: slow work runs outside the main loop, so it can't freeze the window.
+Lighter under memory strain: animations slow down or pause when memory is short.
+Fewer wakeups: animation pauses when hidden or locked. Commands are picked up by file watching, not 150 ms polling.
+Better process names: Brave and Chrome show proper names.
+
+Removed
+
+The cat, equalizer and orbit animations.
+
+Upgrading
+
+Settings carry over: your saved settings and data (to-dos, countdowns, task) are kept. Opacity and alert thresholds reset to the new defaults.
+
+Checked and not checked
+
+Checked: 31 automated tests pass, plus a run on a virtual screen. It used about 107 MB of RAM, and about 1.6% of one CPU core in compact with the fish.
+Not checked: Ubuntu 26.04, a real GPU, battery and temperature readings, and the warning thresholds on your laptop.
